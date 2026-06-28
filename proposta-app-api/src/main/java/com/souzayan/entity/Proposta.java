@@ -11,11 +11,12 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-@Table(name = "tb_propostas")
+@Table(name = "proposta")
 public class Proposta {
 
-    @Id@GeneratedValue(strategy = GenerationType.IDENTITY)
-   Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
 
     private Double valorSolicitado;
     private int prazoPagamento;
@@ -24,8 +25,8 @@ public class Proposta {
     private String observacao;
 
     @OneToOne(cascade = CascadeType.PERSIST)
-      @JoinColumn(name="id_usuario")
-       private Usuario usuario;
+    @JoinColumn(name = "id_usuario")
+    private Usuario usuario;
 
 
 }
