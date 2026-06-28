@@ -13,18 +13,12 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/proposta")
 public class PropostaController {
 
     private PropostaService propostaService;
 
-
-    @GetMapping("/te")
-    public ResponseEntity<String> teste() {
-        return ResponseEntity.ok().body("boa");
-    }
-
-    @PostMapping("/teste")
+    @PostMapping()
     public ResponseEntity<PropostaResponseDTO> criarProposta(@RequestBody PropostaRequestDTO requestDTO) {
         PropostaResponseDTO response = propostaService.CriarProposta(requestDTO);
 
@@ -34,8 +28,8 @@ public class PropostaController {
                 .toUri()).body(response);
     }
 
-    @GetMapping("/lista")
-    public ResponseEntity<List<PropostaResponseDTO>> findAll(){
+    @GetMapping()
+    public ResponseEntity<List<PropostaResponseDTO>> findAll() {
         return ResponseEntity.ok(propostaService.findAll());
     }
 }
