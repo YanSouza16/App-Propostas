@@ -53,6 +53,20 @@ Depois: subir backend, abrir console (F12), esperar erro de CORS → corrigir CO
 
 Nota: o CLI do usuário gerou nomes sem sufixo; ele renomeou arquivos para `propostaService.ts` / `.spec.ts`.
 
+## Atualização (fim da sessão de 2026-12-22)
+- `propostaService.ts` **está completo e correto**: `listar()` (GET, `Observable<PropostaResponse[]>`) e
+  `criar(dados: PropostaRequest)` (POST, `Observable<PropostaResponse>`). O usuário escreveu o `criar()` sozinho
+  após dicas (erros corrigidos: faltava o 2º argumento do post; tipo de retorno era `PropostaRequest[]`).
+- `app.ts` já chama `listar().subscribe(...)` no `ngOnInit` e loga no console.
+- Backend confirmado no ar: `GET localhost:8080/proposta` no navegador retorna `[]`.
+- **CORS ainda errado** em `CorsConfiguration.java`. O usuário tentou:
+  `.allowedOrigins("http://localhost/", "http://localhost/4200/")`.
+  Correto é a origem `http://localhost:4200` (porta com `:`, sem barra final, sem caminho).
+  Dica já dada: "um caractere no lugar errado e uma barra que sobrou". Não entregar a resposta pronta de início.
+- Depois de corrigir: reiniciar o backend, recarregar a aba do Angular (4200), F12 → Console, esperar `Propostas: []`.
+- Próximo: passo 3 (componente de listagem). Usuário se confunde com explicações longas — manter curto e
+  mostrar "o que você tem hoje" vs "o que falta". Ele prefere que o agente **aponte os erros** e deixe ele corrigir.
+
 ## Roadmap restante
 3. Componente de listagem (`@for`, `@if`, async/signals) mostrando as propostas e status (pendente/aprovada/negada).
 4. Formulário com Reactive Forms (`FormBuilder`, `Validators`, validação de CPF) → `criar()`.
