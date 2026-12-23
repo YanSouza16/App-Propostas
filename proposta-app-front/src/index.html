@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>PropostaAppFront</title>
+  <title>PropostaApp</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
-  <app-root></app-root>
+  <app-root> @if (proposta().length === 0){
+    <h1>Nenhuma Proposta</h1>
+  } @else{
+    <div>
+     <h1>Nenhuma Proposta</h1>proposta()</div>
+    }</app-root>
 </body>
 </html>

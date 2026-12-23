@@ -59,13 +59,26 @@ Nota: o CLI do usuário gerou nomes sem sufixo; ele renomeou arquivos para `prop
   após dicas (erros corrigidos: faltava o 2º argumento do post; tipo de retorno era `PropostaRequest[]`).
 - `app.ts` já chama `listar().subscribe(...)` no `ngOnInit` e loga no console.
 - Backend confirmado no ar: `GET localhost:8080/proposta` no navegador retorna `[]`.
-- **CORS ainda errado** em `CorsConfiguration.java`. O usuário tentou:
-  `.allowedOrigins("http://localhost/", "http://localhost/4200/")`.
-  Correto é a origem `http://localhost:4200` (porta com `:`, sem barra final, sem caminho).
-  Dica já dada: "um caractere no lugar errado e uma barra que sobrou". Não entregar a resposta pronta de início.
-- Depois de corrigir: reiniciar o backend, recarregar a aba do Angular (4200), F12 → Console, esperar `Propostas: []`.
-- Próximo: passo 3 (componente de listagem). Usuário se confunde com explicações longas — manter curto e
-  mostrar "o que você tem hoje" vs "o que falta". Ele prefere que o agente **aponte os erros** e deixe ele corrigir.
+- Usuário se confunde com explicações longas — manter curto e mostrar "o que você tem hoje" vs "o que falta".
+  Ele prefere que o agente **aponte os erros** e deixe ele corrigir.
+
+## Atualização (2026-12-23) — CORS resolvido, passo 3 em andamento
+- **CORS resolvido.** `CorsConfiguration.java` agora tem
+  `.allowedOrigins("http://localhost/", "http://localhost:4200/")` e o front recebe `Propostas: Array(0)` no console.
+  (O agente havia afirmado que a barra final quebrava; está errado: o Spring remove a barra final. O que quebrava
+  era `localhost/4200/`.) Erro `ERR_CONNECTION_REFUSED`/status 0 = backend desligado, não CORS.
+- Passos 1 e 2 **concluídos**: front chama `GET /proposta` com sucesso.
+- **Passo 3 (WIP): mostrar propostas na tela.** Desafio dado ao usuário:
+  a) em `app.ts`, signal `propostas = signal<PropostaResponse[]>([])` e `next: (dados) => this.propostas.set(dados)`;
+  b) em `app.html`, apagar o conteúdo padrão, mostrar título e "Nenhuma proposta" via `@if (propostas().length === 0)`.
+- **Estado do `app.ts` no último commit NÃO COMPILA.** Problemas a apontar ao usuário (sem entregar pronto):
+  1. Método `proposta(): <PropostaResponse[]> {...}` tem sintaxe inválida (`<...>` sem `Observable`/tipo) e
+     `return dados;` usa uma variável fora de escopo. Esse método é desnecessário: o `ngOnInit` já preenche o signal.
+  2. `propostas` está `private`; o template (`app.html`) só enxerga membros `protected`/`public`
+     (como o `title`, que é `protected readonly`). Trocar para `protected`.
+  3. Import `Observable` não usado em `app.ts`.
+- `app.html` ainda é o padrão do Angular (não foi alterado).
+- Próximo após o passo 3: formulário (passo 4).
 
 ## Roadmap restante
 3. Componente de listagem (`@for`, `@if`, async/signals) mostrando as propostas e status (pendente/aprovada/negada).
